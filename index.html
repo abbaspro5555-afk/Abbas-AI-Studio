@@ -1,88 +1,361 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Studio</title>
-<style>
-*{box-sizing:border-box}
-body{
-margin:0;background:#090d18;color:white;
-font-family:Arial,sans-serif;padding:20px
-}
-header{text-align:center;padding:25px}
-header h1{color:#8b75ff;font-size:32px}
-header p{color:#aaa}
-.card{
-background:#151c2e;padding:20px;
-border-radius:18px;margin:18px 0;
-border:1px solid #303b55
-}
-h2{font-size:20px}
-textarea,select{
-width:100%;padding:15px;margin:10px 0;
-background:#0c1220;color:white;
-border:1px solid #46516b;border-radius:12px;
-font-size:16px
-}
-button{
-width:100%;padding:15px;margin-top:12px;
-border:0;border-radius:12px;
-background:linear-gradient(90deg,#6652ed,#a34be8);
-color:white;font-size:18px;font-weight:bold
-}
-button:active{opacity:.7}
-.preview{
-min-height:150px;border:1px dashed #68718b;
-border-radius:15px;display:flex;
-align-items:center;justify-content:center;
-color:#aaa;text-align:center;padding:15px
-}
-img{max-width:100%;border-radius:12px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Studio</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181b24;
+      --card-2: #202532;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --border: #2b3142;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header,
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    select,
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .image-input-box {
+      display: none;
+    }
+
+    .image-input-box.visible {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status {
+      font-size: 0.88rem;
+      color: var(--muted);
+      min-height: 20px;
+      line-height: 1.5;
+    }
+
+    .preview-box {
+      background: var(--card-2);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .preview-box img,
+    .preview-box video {
+      max-width: 100%;
+      max-height: 420px;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .modes {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-<header>
-<h1>✨ AI STUDIO</h1>
-<p>استوديو صناعة الصور والفيديو بالذكاء الاصطناعي</p>
-</header>
+  <div class="app">
+    <header>
+      <h1>AI Studio</h1>
+      <p>منصة توليد الصور والفيديو — تنبيه: AI Horde مجاني وبطيء ومحدود الدقة (512×512)</p>
+    </header>
 
-<div class="card">
-<h2>🎨 إنشاء الصور</h2>
-<textarea id="prompt" placeholder="اكتب وصف الصورة التي تريد إنشاءها..."></textarea>
-<select id="style">
-<option>واقعي</option>
-<option>أنمي</option>
-<option>سينمائي</option>
-<option>ثلاثي الأبعاد</option>
-<option>خيالي</option>
-</select>
-<button onclick="generate()">إنشاء صورة</button>
-</div>
+    <section class="panel">
+      <div class="modes" role="tablist" aria-label="أوضاع التوليد">
+        <button type="button" class="mode-btn active" data-mode="text-to-image">توليد صورة</button>
+        <button type="button" class="mode-btn" data-mode="image-to-video">صورة إلى فيديو</button>
+        <button type="button" class="mode-btn" data-mode="text-to-video">توليد فيديو</button>
+      </div>
 
-<div class="card">
-<h2>🎬 إنشاء الفيديوهات</h2>
-<textarea placeholder="اكتب وصف الفيديو الذي تريد إنشاءه..."></textarea>
-<select>
-<option>5 ثوانٍ</option>
-<option>10 ثوانٍ</option>
-<option>15 ثانية</option>
-</select>
-<button onclick="alert('سيتم تفعيل توليد الفيديو بعد ربط خدمة الذكاء الاصطناعي')">إنشاء فيديو</button>
-</div>
+      <div>
+        <label for="modelSelect">اختيار الموديل</label>
+        <select id="modelSelect"></select>
+      </div>
 
-<div class="card">
-<h2>🖼️ النتيجة</h2>
-<div class="preview" id="result">
-ستظهر النتيجة هنا
-</div>
-</div>
+      <div id="imageInputBox" class="image-input-box">
+        <label for="sourceImage">اختر صورة لتحويلها إلى فيديو</label>
+        <input type="file" id="sourceImage" accept="image/*" />
+      </div>
 
-<script>
-function generate(){
-alert("الواجهة جاهزة! نحتاج الآن ربط محرك توليد الصور بالذكاء الاصطناعي.");
-}
-</script>
+      <div>
+        <label for="promptInput">الوصف (Prompt — يُفضّل بالإنجليزية للحصول على نتائج أفضل)</label>
+        <textarea id="promptInput" placeholder="مثال: A futuristic city at sunset, cinematic lighting..."></textarea>
+      </div>
+
+      <button type="button" id="generateBtn" class="submit-btn">توليد الآن</button>
+      <div id="statusText" class="status">جاهز لتوليد الصور عبر AI Horde.</div>
+    </section>
+
+    <section class="panel">
+      <label>معاينة النتيجة</label>
+      <div id="previewBox" class="preview-box">
+        ستظهر الصورة الناتجة هنا عند اكتمال التوليد.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const HORDE_API = "https://aihorde.net/api/v2";
+    const ANON_KEY = "0000000000";
+
+    const MODELS_BY_MODE = {
+      "text-to-image": [
+        { id: "ICBINP - I Can't Believe It's Not Photography", name: "ICBINP (واقعي - AI Horde)" },
+        { id: "Deliberate", name: "Deliberate (متنوع - AI Horde)" },
+        { id: "Anything Diffusion", name: "Anything Diffusion (أنمي/رسم - AI Horde)" }
+      ],
+      "image-to-video": [
+        { id: "video-not-supported", name: "غير متاح مجاناً مباشرة في المتصفح حالياً" }
+      ],
+      "text-to-video": [
+        { id: "video-not-supported", name: "غير متاح مجاناً مباشرة في المتصفح حالياً" }
+      ]
+    };
+
+    let currentMode = "text-to-image";
+
+    const modeButtons = document.querySelectorAll(".mode-btn");
+    const modelSelect = document.getElementById("modelSelect");
+    const imageInputBox = document.getElementById("imageInputBox");
+    const sourceImage = document.getElementById("sourceImage");
+    const promptInput = document.getElementById("promptInput");
+    const generateBtn = document.getElementById("generateBtn");
+    const statusText = document.getElementById("statusText");
+    const previewBox = document.getElementById("previewBox");
+
+    function populateModels(mode) {
+      modelSelect.innerHTML = "";
+      MODELS_BY_MODE[mode].forEach((model) => {
+        const opt = document.createElement("option");
+        opt.value = model.id;
+        opt.textContent = model.name;
+        modelSelect.appendChild(opt);
+      });
+    }
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    async function generateImageWithHorde(prompt, modelName) {
+      const submitRes = await fetch(`${HORDE_API}/generate/async`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": ANON_KEY
+        },
+        body: JSON.stringify({
+          prompt,
+          params: {
+            width: 512,
+            height: 512,
+            steps: 20,
+            n: 1
+          },
+          models: [modelName]
+        })
+      });
+
+      if (!submitRes.ok) {
+        const errText = await submitRes.text();
+        throw new Error(`فشل إرسال الطلب (${submitRes.status}): ${errText}`);
+      }
+
+      const { id } = await submitRes.json();
+      if (!id) {
+        throw new Error("لم يتم استلام معرف الطلب من AI Horde.");
+      }
+
+      for (let attempt = 1; attempt <= 60; attempt++) {
+        await sleep(3000);
+        const checkRes = await fetch(`${HORDE_API}/generate/check/${id}`);
+        if (!checkRes.ok) continue;
+        const checkData = await checkRes.json();
+
+        const waitSec = checkData.wait_time ?? "غير معروف";
+        const queuePos = checkData.queue_position ?? "—";
+        statusText.textContent = `جاري المعالجة في الطابور... (المحاولة ${attempt}/60 | الانتظار التقديري: ${waitSec} ثانية | الترتيب: ${queuePos})`;
+
+        if (checkData.done) {
+          const statusRes = await fetch(`${HORDE_API}/generate/status/${id}`);
+          if (!statusRes.ok) {
+            throw new Error("تعذر جلب نتيجة الصورة بعد اكتمال التوليد.");
+          }
+          const statusData = await statusRes.json();
+          const imgObj = statusData.generations && statusData.generations[0];
+          if (!imgObj || !imgObj.img) {
+            throw new Error("لم يتم العثور على رابط الصورة في الاستجابة.");
+          }
+          return imgObj.img;
+        }
+      }
+
+      throw new Error("انتهت مهلة الانتظار قبل اكتمال الصورة من AI Horde.");
+    }
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modeButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        imageInputBox.classList.toggle("visible", currentMode === "image-to-video");
+        populateModels(currentMode);
+        statusText.textContent = "تم تغيير الوضع إلى: " + btn.textContent;
+      });
+    });
+
+    generateBtn.addEventListener("click", async () => {
+      const prompt = promptInput.value.trim();
+      if (!prompt) {
+        statusText.textContent = "يرجى كتابة وصف أولاً.";
+        return;
+      }
+
+      if (currentMode !== "text-to-image") {
+        statusText.textContent = "توليد الفيديو وتحويل صورة إلى فيديو غير مفعّل مجاناً مباشرة في هذه الخطوة؛ جرّب وضع (توليد صورة).";
+        return;
+      }
+
+      generateBtn.disabled = true;
+      previewBox.textContent = "جاري توليد الصورة...";
+      statusText.textContent = "جاري إرسال الطلب إلى AI Horde...";
+
+      try {
+        const imageUrl = await generateImageWithHorde(prompt, modelSelect.value);
+        const img = document.createElement("img");
+        img.src = imageUrl;
+        img.alt = prompt;
+        previewBox.innerHTML = "";
+        previewBox.appendChild(img);
+        statusText.textContent = "تم توليد الصورة بنجاح.";
+      } catch (err) {
+        previewBox.textContent = "تعذر عرض الصورة.";
+        statusText.textContent = err.message || "حدث خطأ أثناء التوليد.";
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+
+    populateModels(currentMode);
+  </script>
 </body>
 </html>

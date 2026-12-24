@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#090d18;color:white;
+font-family:Arial,sans-serif;padding:20px
+}
+header{text-align:center;padding:25px}
+header h1{color:#8b75ff;font-size:32px}
+header p{color:#aaa}
+.card{
+background:#151c2e;padding:20px;
+border-radius:18px;margin:18px 0;
+border:1px solid #303b55
+}
+h2{font-size:20px}
+textarea,select{
+width:100%;padding:15px;margin:10px 0;
+background:#0c1220;color:white;
+border:1px solid #46516b;border-radius:12px;
+font-size:16px
+}
+button{
+width:100%;padding:15px;margin-top:12px;
+border:0;border-radius:12px;
+background:linear-gradient(90deg,#6652ed,#a34be8);
+color:white;font-size:18px;font-weight:bold
+}
+button:active{opacity:.7}
+.preview{
+min-height:150px;border:1px dashed #68718b;
+border-radius:15px;display:flex;
+align-items:center;justify-content:center;
+color:#aaa;text-align:center;padding:15px
+}
+img{max-width:100%;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>✨ AI STUDIO</h1>
+<p>استوديو صناعة الصور والفيديو بالذكاء الاصطناعي</p>
+</header>
+
+<div class="card">
+<h2>🎨 إنشاء الصور</h2>
+<textarea id="prompt" placeholder="اكتب وصف الصورة التي تريد إنشاءها..."></textarea>
+<select id="style">
+<option>واقعي</option>
+<option>أنمي</option>
+<option>سينمائي</option>
+<option>ثلاثي الأبعاد</option>
+<option>خيالي</option>
+</select>
+<button onclick="generate()">إنشاء صورة</button>
+</div>
+
+<div class="card">
+<h2>🎬 إنشاء الفيديوهات</h2>
+<textarea placeholder="اكتب وصف الفيديو الذي تريد إنشاءه..."></textarea>
+<select>
+<option>5 ثوانٍ</option>
+<option>10 ثوانٍ</option>
+<option>15 ثانية</option>
+</select>
+<button onclick="alert('سيتم تفعيل توليد الفيديو بعد ربط خدمة الذكاء الاصطناعي')">إنشاء فيديو</button>
+</div>
+
+<div class="card">
+<h2>🖼️ النتيجة</h2>
+<div class="preview" id="result">
+ستظهر النتيجة هنا
+</div>
+</div>
+
+<script>
+function generate(){
+alert("الواجهة جاهزة! نحتاج الآن ربط محرك توليد الصور بالذكاء الاصطناعي.");
+}
+</script>
+</body>
+</html>
